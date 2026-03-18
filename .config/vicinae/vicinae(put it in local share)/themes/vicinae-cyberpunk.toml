@@ -1,0 +1,64 @@
+[meta]
+version = 1
+name = "Cyberpunk Samurai Teal-Red + Red Menu"
+description = "Teal/red inverted cyberpunk with bold red sidebar."
+variant = "dark"
+inherits = "vicinae-dark"
+
+[colors.core]
+background = "#050507"
+foreground = "#FF0040"
+secondary_background = "#0A0F0F"
+border = "#001A14"
+accent = "#00E6B8"
+
+[colors.accents]
+red = "#FF0040"
+teal = "#00E6B8"
+
+[colors.input]
+background = "#0A0F0F"
+foreground = "#FF0040"
+border = "colors.accents.teal"
+border_focus = "colors.accents.red"
+text = "colors.accents.red"
+
+[colors.selection]
+background = { name = "colors.accents.teal", opacity = 0.25 }
+foreground = "#FF0040"
+
+[colors.notification]
+background = "#0A0F0F"
+border = "colors.accents.teal"
+foreground = "#FF0040"
+urgent_border = "colors.accents.red"
+urgent_foreground = "colors.accents.red"
+
+[colors.statusline]
+background = "#0A0F0F"
+foreground = "#FF0040"
+mode_normal = "colors.accents.red"
+mode_insert = "colors.accents.teal"
+mode_visual = "colors.accents.teal"
+
+[colors.popup]
+background = "#0A0F0F"
+border = "colors.accents.teal"
+foreground = "#FF0040"
+
+[colors.sidebar]
+background = "#FF0040"                              # 🔴 red menu
+foreground = "#050507"                              # dark text/icons
+selected_background = { name = "colors.accents.teal", opacity = 0.25 }
+header = "#00E6B8"
+
+[colors.tab]
+active_background = "colors.accents.teal"
+active_foreground = "#050507"
+inactive_background = "#0A0F0F"
+inactive_foreground = "#FF0040"
+border = "colors.accents.teal"
+close = { name = "colors.accents.red", opacity = 0.7 }
+close_hover = "colors.accents.red"
+add = "colors.accents.teal"
+add_hover = { name = "colors.accents.teal", opacity = 0.8 }

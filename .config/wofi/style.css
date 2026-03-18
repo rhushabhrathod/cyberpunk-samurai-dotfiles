@@ -1,0 +1,109 @@
+/* ============================================================
+   WOFI — CYBER2077 LIST
+   Near-black bg. Red borders. Cyan text.
+   Place at: ~/.config/wofi/style.css
+   ============================================================ */
+
+* {
+    font-family: 'JetBrainsMono Nerd Font', 'JetBrains Mono', monospace;
+    font-size: 13px;
+}
+
+/* ── Outer window ──────────────────────────────────────────── */
+window {
+    background-color: rgba(0, 6, 8, 0.97);
+    border: 1px solid rgba(200, 20, 20, 0.7);
+    border-radius: 6px;
+}
+
+/* ── Search input ──────────────────────────────────────────── */
+#input {
+    background-color: rgba(0, 10, 12, 0.98);
+    border: none;
+    border-bottom: 1px solid rgba(200, 20, 20, 0.5);
+    border-radius: 6px 6px 0 0;
+    color: #00ffee;
+    padding: 10px 16px;
+    margin: 0;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    caret-color: #ff2020;
+}
+
+#input:focus {
+    border-bottom-color: rgba(220, 20, 20, 0.9);
+    outline: none;
+}
+
+/* ── Containers ────────────────────────────────────────────── */
+#outer-box {
+    background: transparent;
+    border: none;
+    padding: 6px 4px;
+}
+
+#inner-box {
+    background: transparent;
+    border: none;
+}
+
+#scroll {
+    margin: 0;
+    border: none;
+}
+
+/* ── List row ──────────────────────────────────────────────── */
+#entry {
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    padding: 7px 12px;
+    margin: 2px 4px;
+    color: rgba(0, 180, 160, 0.65);
+    transition: all 0.1s ease;
+}
+
+#entry:hover,
+#entry:selected {
+    background: rgba(160, 8, 8, 0.28);
+    border-color: rgba(220, 20, 20, 0.7);
+    border-left: 2px solid #ff2020;
+    color: #00ffee;
+}
+
+/* ── Icon ──────────────────────────────────────────────────── */
+#entry image {
+    margin-right: 10px;
+}
+
+/* ── App name ──────────────────────────────────────────────── */
+#entry label,
+#text {
+    color: rgba(0, 200, 180, 0.75);
+    letter-spacing: 0.02em;
+}
+
+#entry:hover label,
+#entry:hover #text,
+#entry:selected label,
+#entry:selected #text {
+    color: #00ffee;
+    letter-spacing: 0.04em;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────── */
+#scroll scrollbar {
+    background: transparent;
+    border: none;
+    width: 3px;
+}
+
+#scroll scrollbar slider {
+    background: rgba(200, 20, 20, 0.4);
+    border-radius: 2px;
+    min-height: 24px;
+}
+
+#scroll scrollbar slider:hover {
+    background: rgba(220, 20, 20, 0.65);
+}

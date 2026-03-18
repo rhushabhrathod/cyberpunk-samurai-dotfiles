@@ -1,0 +1,21 @@
+# ============================================================
+#  WOFI CONFIG — CYBER2077 LIST
+#  Place at: ~/.config/wofi/config
+# ============================================================
+
+width=560
+height=480
+location=center
+show=drun
+prompt= LAUNCH
+filter_rate=100
+allow_markup=true
+no_actions=true
+halign=fill
+orientation=vertical
+content_halign=fill
+insensitive=true
+allow_images=true
+image_size=22
+gtk_dark=true
+sort_order=alphabetical

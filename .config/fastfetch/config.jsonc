@@ -1,0 +1,106 @@
+{
+    "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+
+    "logo": {
+        "type": "file",
+        "source": "~/.config/fastfetch/logo.txt",
+        "color": {
+            "1": "38;2;255;32;32",
+            "2": "38;2;0;255;238"
+        },
+        "padding": {
+            "top": 0,
+            "left": 1,
+            "right": 4
+        }
+    },
+
+    "display": {
+        "separator": "  ",
+        "color": {
+            "keys":   "38;2;255;32;32",
+            "output": "38;2;0;229;204"
+        }
+    },
+
+    "modules": [
+        {
+            "type": "title",
+            "format": "\u001b[38;2;255;32;32m{user-name}\u001b[0m\u001b[38;2;0;180;160m@\u001b[0m\u001b[38;2;0;255;238m{host-name}\u001b[0m"
+        },
+        {
+            "type": "separator",
+            "string": "\u001b[38;2;160;10;10m\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u001b[0m"
+        },
+        {
+            "type": "os",
+            "key": "\u001b[38;2;255;32;32m OS\u001b[0m",
+            "outputColor": "38;2;0;229;204"
+        },
+        {
+            "type": "kernel",
+            "key": "\u001b[38;2;255;32;32m KERNEL\u001b[0m",
+            "outputColor": "38;2;0;229;204"
+        },
+        {
+            "type": "wm",
+            "key": "\u001b[38;2;255;32;32m WM\u001b[0m",
+            "outputColor": "38;2;0;229;204"
+        },
+        {
+            "type": "terminal",
+            "key": "\u001b[38;2;255;32;32m TERM\u001b[0m",
+            "outputColor": "38;2;0;229;204"
+        },
+        {
+            "type": "shell",
+            "key": "\u001b[38;2;255;32;32m SHELL\u001b[0m",
+            "outputColor": "38;2;0;229;204"
+        },
+        {
+            "type": "cpu",
+            "key": "\u001b[38;2;255;32;32m\u001b[0m\u001b[38;2;255;32;32m CPU\u001b[0m",
+            "outputColor": "38;2;0;229;204"
+        },
+        {
+            "type": "gpu",
+            "key": "\u001b[38;2;255;32;32m\u001b[0m\u001b[38;2;255;32;32m GPU\u001b[0m",
+            "outputColor": "38;2;0;229;204"
+        },
+        {
+            "type": "memory",
+            "key": "\u001b[38;2;255;32;32m\u001b[0m\u001b[38;2;255;32;32m RAM\u001b[0m",
+            "outputColor": "38;2;0;229;204"
+        },
+        {
+            "type": "disk",
+            "key": "\u001b[38;2;255;32;32m\u001b[0m\u001b[38;2;255;32;32m DISK\u001b[0m",
+            "outputColor": "38;2;0;229;204",
+            "folders": "/"
+        },
+        {
+            "type": "display",
+            "key": "\u001b[38;2;255;32;32m\u001b[0m\u001b[38;2;255;32;32m RES\u001b[0m",
+            "outputColor": "38;2;0;229;204"
+        },
+        {
+            "type": "uptime",
+            "key": "\u001b[38;2;255;32;32m\u001b[0m\u001b[38;2;255;32;32m UP\u001b[0m",
+            "outputColor": "38;2;0;229;204"
+        },
+        {
+            "type": "packages",
+            "key": "\u001b[38;2;255;32;32m\u001b[0m\u001b[38;2;255;32;32m PKGS\u001b[0m",
+            "outputColor": "38;2;0;229;204"
+        },
+        {
+            "type": "separator",
+            "string": "\u001b[38;2;160;10;10m\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u001b[0m"
+        },
+        {
+            "type": "colors",
+            "symbol": "block",
+            "paddingLeft": 2
+        }
+    ]
+}

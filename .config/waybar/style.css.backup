@@ -1,0 +1,414 @@
+/* ============================================================
+   WAYBAR — CYBERPUNK SAMURAI  v2
+   One floating bar. Modules as glowing islands inside it.
+   Red / Ash / Near-black palette.
+   ============================================================ */
+
+* {
+    font-family: 'JetBrainsMono Nerd Font', 'JetBrains Mono', monospace;
+    font-size: 12px;
+    min-height: 0;
+}
+
+/* ── Outer bar — single floating strip ─────────────────────── */
+window#waybar {
+    background: transparent;
+    color: #e8e0d5;
+}
+
+.modules-left,
+.modules-center,
+.modules-right {
+    background: transparent;
+    margin: 0;
+    padding: 0;
+}
+
+window#waybar.hidden {
+    opacity: 0.12;
+}
+
+/* ── Island base — every module gets this ──────────────────── */
+#clock,
+#battery,
+#cpu,
+#memory,
+#disk,
+#temperature,
+#backlight,
+#network,
+#pulseaudio,
+#wireplumber,
+#tray,
+#mode,
+#idle_inhibitor,
+#scratchpad,
+#power-profiles-daemon,
+#mpd,
+#custom-media,
+#workspaces,
+#window,
+#language,
+#keyboard-state {
+    background: rgba(20, 14, 14, 0.85);
+    border: 1px solid rgba(120, 25, 25, 0.4);
+    border-radius: 6px;
+    padding: 3px 11px;
+    margin: 3px 3px;
+    color: #c8bfb8;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+/* ── Buttons reset ─────────────────────────────────────────── */
+button {
+    box-shadow: none;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    transition: background 0.15s ease;
+}
+
+button:hover {
+    background: rgba(200, 30, 30, 0.15);
+    box-shadow: none;
+}
+
+/* ── Workspaces island ─────────────────────────────────────── */
+#workspaces {
+    padding: 0 4px;
+    margin: 3px 3px;
+}
+
+#workspaces button {
+    padding: 2px 10px;
+    background: transparent;
+    color: #4a4040;
+    border-radius: 4px;
+    margin: 3px 1px;
+    border: 1px solid transparent;
+    transition: all 0.15s ease;
+    font-size: 12px;
+}
+
+#workspaces button:hover {
+    background: rgba(200, 30, 30, 0.18);
+    color: #c8bfb8;
+    border-color: rgba(180, 40, 40, 0.4);
+}
+
+#workspaces button.occupied,
+#workspaces button.nonempty {
+    color: #7a5858;
+    border-color: rgba(120, 35, 35, 0.35);
+}
+
+#workspaces button.active,
+#workspaces button.focused {
+    background: rgba(180, 20, 20, 0.3);
+    color: #ff5555;
+    border-color: rgba(200, 30, 30, 0.7);
+    border-bottom: 2px solid #cc2020;
+}
+
+#workspaces button.urgent {
+    background: rgba(140, 0, 0, 0.6);
+    color: #ffcccc;
+    border-color: #cc0000;
+    animation: urgent-flash 0.6s steps(2) infinite alternate;
+}
+
+@keyframes urgent-flash {
+    from { background: rgba(139, 0, 0, 0.6); }
+    to   { background: rgba(220, 20, 20, 0.7); }
+}
+
+/* ── Window / app name island ──────────────────────────────── */
+#window {
+    color: #7a6e6a;
+    font-style: italic;
+    border-color: rgba(80, 20, 20, 0.3);
+    letter-spacing: 0.03em;
+}
+
+/* ── Clock island ──────────────────────────────────────────── */
+#clock {
+    color: #e05555;
+    border-color: rgba(180, 30, 30, 0.55);
+    background: rgba(30, 8, 8, 0.9);
+    font-size: 12.5px;
+    letter-spacing: 0.04em;
+}
+
+/* ── CPU island ────────────────────────────────────────────── */
+#cpu {
+    color: #e06666;
+    border-color: rgba(160, 25, 25, 0.45);
+    background: rgba(25, 8, 8, 0.88);
+}
+
+/* ── Memory island ─────────────────────────────────────────── */
+#memory {
+    color: #c07ab0;
+    border-color: rgba(100, 20, 70, 0.45);
+    background: rgba(20, 8, 18, 0.88);
+}
+
+/* ── Temperature island ────────────────────────────────────── */
+#temperature {
+    color: #e08040;
+    border-color: rgba(140, 45, 10, 0.45);
+    background: rgba(24, 10, 4, 0.88);
+}
+
+#temperature.critical {
+    color: #ff6622;
+    border-color: rgba(200, 40, 10, 0.7);
+    background: rgba(40, 8, 0, 0.92);
+    animation: temp-crit 0.8s steps(2) infinite alternate;
+}
+
+@keyframes temp-crit {
+    from { border-color: rgba(200, 40, 10, 0.7); }
+    to   { border-color: rgba(255, 60, 10, 1.0); }
+}
+
+/* ── Network island ────────────────────────────────────────── */
+#network {
+    color: #5599dd;
+    border-color: rgba(20, 55, 110, 0.5);
+    background: rgba(6, 12, 22, 0.88);
+}
+
+#network.disconnected {
+    color: #cc4444;
+    border-color: rgba(160, 20, 20, 0.55);
+    background: rgba(20, 6, 6, 0.88);
+}
+
+/* ── Audio island ──────────────────────────────────────────── */
+#pulseaudio {
+    color: #ddaa33;
+    border-color: rgba(110, 70, 10, 0.5);
+    background: rgba(18, 12, 4, 0.88);
+}
+
+#pulseaudio.muted {
+    color: #4a4440;
+    border-color: rgba(60, 50, 40, 0.35);
+    background: rgba(14, 12, 10, 0.88);
+}
+
+#pulseaudio:hover {
+    background: rgba(28, 18, 4, 0.92);
+    border-color: rgba(150, 95, 15, 0.6);
+}
+
+#wireplumber {
+    color: #b878a0;
+    border-color: rgba(90, 35, 65, 0.45);
+    background: rgba(16, 8, 14, 0.88);
+}
+
+#wireplumber.muted {
+    color: #cc3333;
+    border-color: rgba(140, 15, 15, 0.5);
+}
+
+/* ── Backlight island ──────────────────────────────────────── */
+#backlight {
+    color: #b8a880;
+    border-color: rgba(80, 68, 40, 0.4);
+    background: rgba(14, 12, 8, 0.88);
+}
+
+/* ── Battery island ────────────────────────────────────────── */
+#battery {
+    color: #a09890;
+    border-color: rgba(70, 58, 50, 0.4);
+    background: rgba(14, 12, 10, 0.88);
+}
+
+#battery.charging,
+#battery.plugged {
+    color: #44cc66;
+    border-color: rgba(20, 100, 40, 0.55);
+    background: rgba(6, 18, 10, 0.88);
+}
+
+#battery.warning {
+    color: #ddaa33;
+    border-color: rgba(110, 70, 10, 0.5);
+}
+
+#battery.critical:not(.charging) {
+    color: #ff4444;
+    border-color: rgba(180, 15, 15, 0.7);
+    background: rgba(30, 4, 4, 0.92);
+    animation: blink-crit 0.5s steps(4) infinite alternate;
+}
+
+@keyframes blink-crit {
+    from { background: rgba(30, 4, 4, 0.92); }
+    to   { background: rgba(60, 8, 8, 0.95); }
+}
+
+/* ── Power profiles island ─────────────────────────────────── */
+#power-profiles-daemon {
+    background: rgba(14, 12, 10, 0.88);
+}
+
+#power-profiles-daemon.performance {
+    color: #ff5555;
+    border-color: rgba(170, 20, 20, 0.55);
+    background: rgba(24, 6, 6, 0.9);
+}
+
+#power-profiles-daemon.balanced {
+    color: #5599dd;
+    border-color: rgba(20, 55, 110, 0.5);
+    background: rgba(6, 12, 22, 0.88);
+}
+
+#power-profiles-daemon.power-saver {
+    color: #44bb66;
+    border-color: rgba(20, 90, 40, 0.5);
+    background: rgba(6, 16, 10, 0.88);
+}
+
+/* ── Idle inhibitor island ─────────────────────────────────── */
+#idle_inhibitor {
+    color: #554c48;
+    border-color: rgba(60, 35, 35, 0.3);
+}
+
+#idle_inhibitor.activated {
+    color: #ffaaaa;
+    border-color: rgba(180, 30, 30, 0.6);
+    background: rgba(28, 6, 6, 0.9);
+}
+
+/* ── Tray island ───────────────────────────────────────────── */
+#tray {
+    background: rgba(14, 10, 10, 0.88);
+    border-color: rgba(60, 30, 30, 0.35);
+    padding: 3px 8px;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    background: rgba(80, 0, 0, 0.7);
+    border-color: rgba(180, 0, 0, 0.7);
+}
+
+/* ── Disk island ───────────────────────────────────────────── */
+#disk {
+    color: #bb7744;
+    border-color: rgba(100, 50, 15, 0.45);
+    background: rgba(18, 10, 4, 0.88);
+}
+
+/* ── MPD / media island ────────────────────────────────────── */
+#mpd,
+#custom-media {
+    color: #44aa66;
+    border-color: rgba(20, 80, 40, 0.5);
+    background: rgba(6, 16, 10, 0.88);
+    min-width: 90px;
+}
+
+#mpd.disconnected { color: #cc4444; border-color: rgba(140, 15, 15, 0.5); background: rgba(18, 4, 4, 0.88); }
+#mpd.stopped      { color: #4a4440; border-color: rgba(55, 45, 40, 0.35); }
+#mpd.paused       { color: #448855; border-color: rgba(18, 70, 35, 0.45); }
+
+#custom-media.custom-spotify { background: rgba(4, 18, 10, 0.88); }
+#custom-media.custom-vlc     { color: #cc4444; border-color: rgba(140, 15, 15, 0.5); background: rgba(18, 4, 4, 0.88); }
+
+/* ── Mode island ───────────────────────────────────────────── */
+#mode {
+    color: #ff4444;
+    border-color: rgba(200, 20, 20, 0.7);
+    background: rgba(30, 4, 4, 0.92);
+    font-weight: bold;
+}
+
+/* ── Scratchpad ────────────────────────────────────────────── */
+#scratchpad {
+    color: #7a6a64;
+    border-color: rgba(80, 30, 30, 0.35);
+}
+
+#scratchpad.empty {
+    background: transparent;
+    border-color: transparent;
+    color: transparent;
+    padding: 0;
+    margin: 0 1px;
+    min-width: 0;
+}
+
+/* ── Privacy ───────────────────────────────────────────────── */
+#privacy {
+    padding: 0;
+    margin: 3px 3px;
+    background: transparent;
+    border: none;
+}
+
+#privacy-item {
+    padding: 3px 8px;
+    margin: 0 1px;
+    border-radius: 6px;
+    color: #e8e0d5;
+}
+
+#privacy-item.screenshare { background: rgba(50, 18, 4, 0.9);  border: 1px solid rgba(130, 55, 10, 0.6);  color: #ee8844; }
+#privacy-item.audio-in    { background: rgba(6, 22, 8, 0.9);   border: 1px solid rgba(18, 88, 25, 0.6);   color: #44cc55; }
+#privacy-item.audio-out   { background: rgba(4, 10, 22, 0.9);  border: 1px solid rgba(18, 50, 110, 0.6);  color: #5599dd; }
+
+/* ── Language / keyboard ───────────────────────────────────── */
+#language {
+    color: #aa68a0;
+    border-color: rgba(80, 30, 65, 0.45);
+    background: rgba(14, 6, 12, 0.88);
+    min-width: 16px;
+}
+
+#keyboard-state {
+    color: #b89860;
+    border-color: rgba(80, 60, 20, 0.4);
+    background: rgba(12, 10, 4, 0.88);
+    padding: 0;
+    min-width: 16px;
+}
+
+#keyboard-state > label { padding: 3px 8px; }
+#keyboard-state > label.locked { background: rgba(180, 25, 25, 0.18); }
+
+/* ── SwayNC island ─────────────────────────────────────────── */
+#custom-swaync {
+    color: #a09890;
+    border-color: rgba(70, 58, 50, 0.4);
+    background: rgba(14, 12, 10, 0.88);
+    padding: 3px 11px;
+    margin: 3px 3px;
+    border-radius: 6px;
+    border: 1px solid rgba(70, 58, 50, 0.4);
+}
+
+#custom-swaync.notification {
+    color: #ff5555;
+    border-color: rgba(180, 25, 25, 0.6);
+    background: rgba(28, 6, 6, 0.9);
+}
+
+#custom-swaync.dnd-notification,
+#custom-swaync.dnd-none {
+    color: #4a4440;
+    border-color: rgba(55, 45, 40, 0.35);
+}
+
+label:focus { background: rgba(10, 6, 6, 0.95); }
